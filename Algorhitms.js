@@ -1,4 +1,4 @@
-// Searching Algorithms Javascript
+// Searching Algorithms Javascript:
 
 class MinHeap{
   constructor(cmp){ this.cmp=cmp; this.d=[]; }
