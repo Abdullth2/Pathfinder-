@@ -491,10 +491,6 @@ const OVERPASS_ENDPOINTS = [
   'https://overpass.private.coffee/api/interpreter'
 ];
 async function loadRoadNetwork(){
-  if(map.getZoom() < 13){
-    setMapStatus('Zoom in a bit more before loading roads (Overpass needs a smaller area).', true);
-    return;
-  }
   const b = map.getBounds();
   const bbox = `${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()}`;
   const query = `[out:json][timeout:25];way["highway"]["highway"!~"^(footway|path|steps|cycleway|proposed|construction|corridor|elevator)$"](${bbox});out body;>;out skel qt;`;
